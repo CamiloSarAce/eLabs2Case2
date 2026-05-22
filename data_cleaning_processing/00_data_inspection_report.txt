@@ -1,0 +1,320 @@
+Post&L Maastricht — Data Inspection Report
+============================================================
+
+FILE: data_Maastricht_2025.xlsx
+  Sheets: ['Service Point Locations', 'Daily Activity', 'CBS Squares', 'Nodes', 'Edges']
+
+
+────────────────────────────────────────────────────────────
+  Service Point Locations
+────────────────────────────────────────────────────────────
+  Shape : 35 rows × 4 columns
+  Columns & dtypes:
+    Location ID                                   int64        NA=0
+    X                                             int64        NA=0
+    Y                                             int64        NA=0
+    Containing Square                             object       NA=0
+  First 3 rows:
+   Location ID      X      Y Containing Square
+0          753  75319  28665        E1775N3155
+1         3343  36589  60425        E1750N3190
+2         1934  48959  42794        E1755N3170
+
+
+────────────────────────────────────────────────────────────
+  Daily Activity
+────────────────────────────────────────────────────────────
+  Shape : 12775 rows × 6 columns
+  Columns & dtypes:
+    Date                                          object       NA=0
+    Day Index                                     int64        NA=0
+    Day of Week                                   object       NA=0
+    Location ID                                   int64        NA=0
+    Deliveries                                    int64        NA=0
+    Pickups                                       int64        NA=0
+  First 3 rows:
+         Date  Day Index Day of Week  Location ID  Deliveries  Pickups
+0  2025-01-01          1         Wed          753          74       73
+1  2025-01-01          1         Wed         3343          18       52
+2  2025-01-01          1         Wed         1934          10       25
+
+
+────────────────────────────────────────────────────────────
+  CBS Squares
+────────────────────────────────────────────────────────────
+  Shape : 284 rows × 28 columns
+  Columns & dtypes:
+    Square                                        object       NA=0
+    Population                                    float64      NA=68
+    Male                                          float64      NA=81
+    Female                                        float64      NA=84
+    Age0-14                                       float64      NA=110
+    Age15-24                                      float64      NA=112
+    Age25-44                                      float64      NA=100
+    Age45-64                                      float64      NA=92
+    Age65+                                        float64      NA=100
+    Households                                    float64      NA=83
+    Single-person households                      float64      NA=107
+    Multi-person households w/o kids              float64      NA=108
+    Single parent households                      float64      NA=161
+    Two-parent households                         float64      NA=110
+    Houses                                        float64      NA=86
+    Home ownership %                              float64      NA=107
+    Rental %                                      float64      NA=133
+    Social housing %                              float64      NA=161
+    Vacant houses                                 float64      NA=162
+    Avg. home value k€                            float64      NA=96
+    OAD houses / km2                              float64      NA=32
+    Urbanization index                            float64      NA=32
+    Median household income                       object       NA=101
+    Percentage low income households              float64      NA=164
+    Percentage high income households             float64      NA=164
+    Distance nearest supermarket in km            float64      NA=68
+    X                                             float64      NA=0
+    Y                                             float64      NA=0
+  First 3 rows:
+       Square  Population  Male  Female  Age0-14  Age15-24  Age25-44  Age45-64  Age65+  Households  Single-person households  Multi-person households w/o kids  Single parent households  Two-parent households  Houses  Home ownership %  Rental %  Social housing %  Vacant houses  Avg. home value k€  OAD houses / km2   Urbanization index Median household income  Percentage low income households  Percentage high income households  Distance nearest supermarket in km            X         Y
+0  E1725N3160         NaN   NaN     NaN      NaN       NaN       NaN       NaN     NaN         NaN                       NaN                               NaN                       NaN                    NaN     NaN               NaN       NaN               NaN            NaN                 NaN                NaN                 NaN                     NaN                               NaN                                NaN                                 NaN  3676.249942  33402.28
+1  E1725N3170       175.0  95.0    80.0     15.0      30.0      15.0      70.0    45.0        70.0                      10.0                              30.0                       NaN                   25.0    70.0             100.0       NaN               NaN            NaN               409.0              880.0                 4.0      60-80 above middle                               NaN                                NaN                                 1.5  3676.249942  42640.61
+2  E1725N3180         NaN   NaN     NaN      NaN       NaN       NaN       NaN     NaN         NaN                       NaN                               NaN                       NaN                    NaN     NaN               NaN       NaN               NaN            NaN                 NaN                NaN                 NaN                     NaN                               NaN                                NaN                                 NaN  3676.249942  51878.94
+
+
+────────────────────────────────────────────────────────────
+  Nodes
+────────────────────────────────────────────────────────────
+  Shape : 8098 rows × 4 columns
+  Columns & dtypes:
+    NODE ID                                       int64        NA=0
+    X                                             int64        NA=0
+    Y                                             int64        NA=0
+    SQUARE                                        object       NA=0
+  First 3 rows:
+   NODE ID      X      Y      SQUARE
+0        1  95180  26103  E1790N3150
+1        2  14788  23125  E1735N3150
+2        3  33521  14383  E1745N3140
+
+
+────────────────────────────────────────────────────────────
+  Edges
+────────────────────────────────────────────────────────────
+  Shape : 10877 rows × 16 columns
+  Columns & dtypes:
+    EDGE ID                                       object       NA=0
+    V1                                            int64        NA=0
+    V2                                            int64        NA=0
+    DIST                                          float64      NA=0
+    ONE_WAY                                       bool         NA=0
+    TYPE                                          object       NA=0
+    NAME                                          object       NA=0
+    MAX_SPEED                                     int64        NA=0
+    Unnamed: 8                                    float64      NA=10877
+    X1                                            int64        NA=0
+    Y1                                            object       NA=0
+    X2                                            int64        NA=0
+    Y2                                            int64        NA=0
+    Square 1                                      object       NA=0
+    Square 2                                      object       NA=0
+    Square mid                                    object       NA=0
+  First 3 rows:
+  EDGE ID    V1    V2        DIST  ONE_WAY         TYPE                NAME  MAX_SPEED  Unnamed: 8     X1     Y1     X2     Y2    Square 1    Square 2  Square mid
+0  e10525  7866  7867   50.068154     True       busway  Koningin Emmaplein          5         NaN  43649  47502  43228  47231  E1755N3175  E1750N3175  E1755N3175
+1  e10940  4982  4985  121.148050     True  residential        Statensingel         30         NaN  46296  49361  47289  50055  E1755N3175  E1755N3180  E1755N3180
+2  e10939  8170  4982   19.334167     True  residential        Statensingel         30         NaN  46137  49251  46296  49361  E1755N3175  E1755N3175  E1755N3175
+
+
+FILE: data_Maastricht_2025_clustered.xlsx
+  Sheets: ['CBS Squares - Clustered', 'Service Point Locations']
+
+
+────────────────────────────────────────────────────────────
+  CBS Squares - Clustered
+────────────────────────────────────────────────────────────
+  Shape : 284 rows × 30 columns
+  Columns & dtypes:
+    Square                                        object       NA=0
+    Population                                    float64      NA=68
+    Male                                          float64      NA=81
+    Female                                        float64      NA=84
+    Age0-14                                       float64      NA=110
+    Age15-24                                      float64      NA=112
+    Age25-44                                      float64      NA=100
+    Age45-64                                      float64      NA=92
+    Age65+                                        float64      NA=100
+    Households                                    float64      NA=83
+    Single-person households                      float64      NA=107
+    Multi-person households w/o kids              float64      NA=108
+    Single parent households                      float64      NA=161
+    Two-parent households                         float64      NA=110
+    Houses                                        float64      NA=86
+    Home ownership %                              float64      NA=107
+    Rental %                                      float64      NA=133
+    Social housing %                              float64      NA=161
+    Vacant houses                                 float64      NA=162
+    Avg. home value k€                            float64      NA=96
+    OAD houses / km2                              float64      NA=32
+    Urbanization index                            float64      NA=32
+    Median household income                       object       NA=101
+    Percentage low income households              float64      NA=164
+    Percentage high income households             float64      NA=164
+    Distance nearest supermarket in km            float64      NA=68
+    X                                             float64      NA=0
+    Y                                             float64      NA=0
+    Assigned_Location_ID                          int64        NA=0
+    Distance_to_Assigned_SP                       float64      NA=0
+  First 3 rows:
+       Square  Population  Male  Female  Age0-14  Age15-24  Age25-44  Age45-64  Age65+  Households  Single-person households  Multi-person households w/o kids  Single parent households  Two-parent households  Houses  Home ownership %  Rental %  Social housing %  Vacant houses  Avg. home value k€  OAD houses / km2   Urbanization index Median household income  Percentage low income households  Percentage high income households  Distance nearest supermarket in km            X         Y  Assigned_Location_ID  Distance_to_Assigned_SP
+0  E1725N3160         NaN   NaN     NaN      NaN       NaN       NaN       NaN     NaN         NaN                       NaN                               NaN                       NaN                    NaN     NaN               NaN       NaN               NaN            NaN                 NaN                NaN                 NaN                     NaN                               NaN                                NaN                                 NaN  3676.249942  33402.28                  4356             10263.374587
+1  E1725N3170       175.0  95.0    80.0     15.0      30.0      15.0      70.0    45.0        70.0                      10.0                              30.0                       NaN                   25.0    70.0             100.0       NaN               NaN            NaN               409.0              880.0                 4.0      60-80 above middle                               NaN                                NaN                                 1.5  3676.249942  42640.61                  2075             12068.732079
+2  E1725N3180         NaN   NaN     NaN      NaN       NaN       NaN       NaN     NaN         NaN                       NaN                               NaN                       NaN                    NaN     NaN               NaN       NaN               NaN            NaN                 NaN                NaN                 NaN                     NaN                               NaN                                NaN                                 NaN  3676.249942  51878.94                  7422              7363.854486
+
+
+────────────────────────────────────────────────────────────
+  SP Locations (clustered)
+────────────────────────────────────────────────────────────
+  Shape : 35 rows × 4 columns
+  Columns & dtypes:
+    Location ID                                   int64        NA=0
+    X                                             int64        NA=0
+    Y                                             int64        NA=0
+    Containing Square                             object       NA=0
+  First 3 rows:
+   Location ID      X      Y Containing Square
+0          753  75319  28665        E1775N3155
+1         3343  36589  60425        E1750N3190
+2         1934  48959  42794        E1755N3170
+
+
+FILE: data_Maastricht_clusters.xlsx
+  Sheets: ['Service Point Locations', 'Daily Activity', 'CBS Squares', 'Nodes', 'Edges']
+
+
+────────────────────────────────────────────────────────────
+    Alt Cluster / Service Point Locations
+────────────────────────────────────────────────────────────
+  Shape : 35 rows × 4 columns
+  Columns & dtypes:
+    Location ID                                   int64        NA=0
+    X                                             int64        NA=0
+    Y                                             int64        NA=0
+    Containing Square                             object       NA=0
+  First 3 rows:
+   Location ID      X      Y Containing Square
+0          753  75319  28665        E1775N3155
+1         3343  36589  60425        E1750N3190
+2         1934  48959  42794        E1755N3170
+
+
+────────────────────────────────────────────────────────────
+    Alt Cluster / Daily Activity
+────────────────────────────────────────────────────────────
+  Shape : 12775 rows × 6 columns
+  Columns & dtypes:
+    Date                                          object       NA=0
+    Day Index                                     int64        NA=0
+    Day of Week                                   object       NA=0
+    Location ID                                   int64        NA=0
+    Deliveries                                    int64        NA=0
+    Pickups                                       int64        NA=0
+  First 3 rows:
+         Date  Day Index Day of Week  Location ID  Deliveries  Pickups
+0  2025-01-01          1         Wed          753          74       73
+1  2025-01-01          1         Wed         3343          18       52
+2  2025-01-01          1         Wed         1934          10       25
+
+
+────────────────────────────────────────────────────────────
+    Alt Cluster / CBS Squares
+────────────────────────────────────────────────────────────
+  Shape : 284 rows × 31 columns
+  Columns & dtypes:
+    Square                                        object       NA=0
+    Population                                    float64      NA=68
+    Male                                          float64      NA=81
+    Female                                        float64      NA=84
+    Age0-14                                       float64      NA=110
+    Age15-24                                      float64      NA=112
+    Age25-44                                      float64      NA=100
+    Age45-64                                      float64      NA=92
+    Age65+                                        float64      NA=100
+    Households                                    float64      NA=83
+    Single-person households                      float64      NA=107
+    Multi-person households w/o kids              float64      NA=108
+    Single parent households                      float64      NA=161
+    Two-parent households                         float64      NA=110
+    Houses                                        float64      NA=86
+    Home ownership %                              float64      NA=107
+    Rental %                                      float64      NA=133
+    Social housing %                              float64      NA=161
+    Vacant houses                                 float64      NA=162
+    Avg. home value k€                            float64      NA=96
+    OAD                                           float64      NA=32
+    Urbanization index                            float64      NA=32
+    Median household income                       object       NA=101
+    Percentage low income households              float64      NA=164
+    Percentage high income households             float64      NA=164
+    Distance nearest supermarket in km            float64      NA=68
+    X                                             float64      NA=0
+    Y                                             float64      NA=0
+    Assigned_Location_ID                          int64        NA=0
+    Distance_to_Assigned_SP                       float64      NA=0
+    Same_Square_Match                             bool         NA=0
+  First 3 rows:
+       Square  Population  Male  Female  Age0-14  Age15-24  Age25-44  Age45-64  Age65+  Households  Single-person households  Multi-person households w/o kids  Single parent households  Two-parent households  Houses  Home ownership %  Rental %  Social housing %  Vacant houses  Avg. home value k€    OAD  Urbanization index Median household income  Percentage low income households  Percentage high income households  Distance nearest supermarket in km            X         Y  Assigned_Location_ID  Distance_to_Assigned_SP  Same_Square_Match
+0  E1725N3160         NaN   NaN     NaN      NaN       NaN       NaN       NaN     NaN         NaN                       NaN                               NaN                       NaN                    NaN     NaN               NaN       NaN               NaN            NaN                 NaN    NaN                 NaN                     NaN                               NaN                                NaN                                 NaN  3676.249942  33402.28                  4356             10263.374587              False
+1  E1725N3170       175.0  95.0    80.0     15.0      30.0      15.0      70.0    45.0        70.0                      10.0                              30.0                       NaN                   25.0    70.0             100.0       NaN               NaN            NaN               409.0  880.0                 4.0      60-80 above middle                               NaN                                NaN                                 1.5  3676.249942  42640.61                  2075             12068.732079              False
+2  E1725N3180         NaN   NaN     NaN      NaN       NaN       NaN       NaN     NaN         NaN                       NaN                               NaN                       NaN                    NaN     NaN               NaN       NaN               NaN            NaN                 NaN    NaN                 NaN                     NaN                               NaN                                NaN                                 NaN  3676.249942  51878.94                  7422              7363.854486              False
+
+
+────────────────────────────────────────────────────────────
+    Alt Cluster / Nodes
+────────────────────────────────────────────────────────────
+  Shape : 8098 rows × 7 columns
+  Columns & dtypes:
+    NODE ID                                       int64        NA=0
+    X                                             int64        NA=0
+    Y                                             int64        NA=0
+    SQUARE                                        object       NA=0
+    Unnamed: 4                                    float64      NA=8098
+    Unnamed: 5                                    float64      NA=8098
+    Unnamed: 6                                    object       NA=8097
+  First 3 rows:
+   NODE ID      X      Y      SQUARE  Unnamed: 4  Unnamed: 5 Unnamed: 6
+0        1  95180  26103  E1790N3150         NaN         NaN        NaN
+1        2  14788  23125  E1735N3150         NaN         NaN        NaN
+2        3  33521  14383  E1745N3140         NaN         NaN        NaN
+
+
+────────────────────────────────────────────────────────────
+    Alt Cluster / Edges
+────────────────────────────────────────────────────────────
+  Shape : 10877 rows × 16 columns
+  Columns & dtypes:
+    EDGE ID                                       object       NA=0
+    V1                                            int64        NA=0
+    V2                                            int64        NA=0
+    DIST                                          float64      NA=0
+    ONE_WAY                                       bool         NA=0
+    TYPE                                          object       NA=0
+    NAME                                          object       NA=0
+    MAX_SPEED                                     int64        NA=0
+    Unnamed: 8                                    float64      NA=10877
+    X1                                            int64        NA=0
+    Y1                                            int64        NA=0
+    X2                                            int64        NA=0
+    Y2                                            int64        NA=0
+    Square 1                                      object       NA=0
+    Square 2                                      object       NA=0
+    Square mid                                    object       NA=0
+  First 3 rows:
+  EDGE ID    V1    V2        DIST  ONE_WAY         TYPE                NAME  MAX_SPEED  Unnamed: 8     X1     Y1     X2     Y2    Square 1    Square 2  Square mid
+0  e10525  7866  7867   50.068154     True       busway  Koningin Emmaplein          5         NaN  43649  47502  43228  47231  E1755N3175  E1750N3175  E1755N3175
+1  e10940  4982  4985  121.148050     True  residential        Statensingel         30         NaN  46296  49361  47289  50055  E1755N3175  E1755N3180  E1755N3180
+2  e10939  8170  4982   19.334167     True  residential        Statensingel         30         NaN  46137  49251  46296  49361  E1755N3175  E1755N3175  E1755N3175
+
+
+--- Comparison: data_Maastricht_clusters vs data_Maastricht_2025_clustered ---
+  Symmetric-difference in columns: {'Avg. home value k€', 'Distance_to_Assigned_SP', 'Multi-person households w/o kids', 'Vacant houses', 'Assigned_Location_ID', 'Age15-24', 'Two-parent households', 'Percentage low income households', 'Households', 'Age45-64', 'OAD houses / km2 ', 'Distance nearest supermarket in km', 'Age0-14', 'Square', 'Female', 'Single-person households', 'Male', 'Location ID', 'Social housing %', 'Containing Square', 'Home ownership %', 'Rental %', 'Age25-44', 'Age65+', 'Median household income', 'Single parent households', 'Houses', 'Urbanization index', 'Percentage high income households', 'Population'}
+  Decision: data_Maastricht_2025_clustered.xlsx is the PRIMARY source.
+            It contains 'Distance_to_Assigned_SP' which is absent from the alt file.
+            data_Maastricht_clusters.xlsx is treated as an intermediate artifact.

@@ -1,0 +1,37 @@
+Column,NA_Count,NA_Pct,Type,High_NA
+Percentage low income households,164,57.7,numeric,True
+Percentage high income households,164,57.7,numeric,True
+Vacant houses,162,57.0,numeric,True
+Single parent households,161,56.7,numeric,True
+Social housing %,161,56.7,numeric,True
+Rental %,133,46.8,numeric,True
+Age15-24,112,39.4,numeric,False
+Age0-14,110,38.7,numeric,False
+Two-parent households,110,38.7,numeric,False
+Multi-person households w/o kids,108,38.0,numeric,False
+Single-person households,107,37.7,numeric,False
+Home ownership %,107,37.7,numeric,False
+Median household income,101,35.6,categorical,False
+Age25-44,100,35.2,numeric,False
+Age65+,100,35.2,numeric,False
+Avg. home value k€,96,33.8,numeric,False
+Age45-64,92,32.4,numeric,False
+Houses,86,30.3,numeric,False
+Female,84,29.6,numeric,False
+Households,83,29.2,numeric,False
+Male,81,28.5,numeric,False
+Population,68,23.9,numeric,False
+Distance nearest supermarket in km,68,23.9,numeric,False
+OAD houses / km2,32,11.3,numeric,False
+Urbanization index,32,11.3,numeric,False
+Square,0,0.0,categorical,False
+X,0,0.0,numeric,False
+Y,0,0.0,numeric,False
+Assigned_Location_ID,0,0.0,numeric,False
+Distance_to_Assigned_SP,0,0.0,numeric,False
+X_m,0,0.0,numeric,False
+Y_m,0,0.0,numeric,False
+Distance_to_SP_m,0,0.0,numeric,False
+Distance_to_SP_km,0,0.0,numeric,False
+Is_Populated,0,0.0,categorical,False
+Population_Status,0,0.0,categorical,False

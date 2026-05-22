@@ -1,0 +1,11 @@
+Median household income,Income_Label_Clean,Income_Midpoint,Income_Bracket_Width,Income_Is_Imprecise
+00-20 low,00-20 low,10.0,20.0,False
+00-40 laag tot onder midden,00-40 low-to-below-middle,20.0,40.0,True
+20-40 below middle,20-40 below middle,30.0,20.0,False
+20-60 below middle to middle,20-60 below-middle-to-middle,40.0,40.0,True
+40-60 midden,40-60 middle,50.0,20.0,False
+40-80 middle to above middle,40-80 middle-to-above-middle,60.0,40.0,True
+60-80 above middle,60-80 above middle,70.0,20.0,False
+60-100 above middle to high,60-100 above-middle-to-high,80.0,40.0,True
+80-100 high,80-100 high,90.0,20.0,False
+,,,,

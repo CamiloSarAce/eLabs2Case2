@@ -1,0 +1,23 @@
+{
+  "model_type": "logistic",
+  "alpha": -1.0862724813388827,
+  "beta": 0.40224344323100586,
+  "r_squared": 0.42562317149070106,
+  "n_clusters": 35,
+  "distance_unit": "km",
+  "distance_metric": "road_network_dijkstra",
+  "sp5820_sensitivity_delta_beta": 0.19971874435799816,
+  "step_function_fallback": {
+    "p_near_lt_075km": 0.6944218851502215,
+    "p_mid_075_15km": 0.6638579462924958,
+    "p_far_gt_15km": 0.5562411777014129
+  },
+  "implied_pickup_rates": {
+    "d_0_5km": 0.7079,
+    "d_1_0km": 0.6646,
+    "d_1_5km": 0.6184,
+    "d_2_0km": 0.57,
+    "d_3_0km": 0.4699
+  },
+  "notes": "Fitted on cluster-level means (N=35). SP 5820 sensitivity checked. SP 5820 sensitivity: beta changes by 20.0% when excluded. Not material (<20%). Working hypothesis \u2014 not calibrated against external data."
+}

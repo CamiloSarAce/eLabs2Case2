@@ -2,12 +2,15 @@
 Post&L Maastricht — Demographic EDA Pipeline
 ============================================
 Author: Camilo | May 2026
-Output: 11 PNGs, 1 Excel workbook, 1 Markdown EDA report
+Output: 13 PNGs, 1 Excel workbook, 1 Markdown EDA report
 Input:  data_cleaning_processing/master_demographic_dataset.xlsx
 
 UNIT NOTE: X_m / Y_m are in meters. Raw X / Y are in decimeters.
            Never use raw X / Y for spatial plots.
            Never use Distance_to_Assigned_SP — use Distance_to_SP_km.
+           Distance_to_SP_km holds Dijkstra road-network distances (Pathing.py output),
+           replacing the original Euclidean values.
+           Assigned_Location_ID reflects road-network clustering (step1_recluster.py).
 """
 
 import os
@@ -236,12 +239,30 @@ cluster_age = cluster_age.rename(columns={"Assigned_Location_ID": "Location ID"}
 
 cluster_profiles = sp.merge(cluster_age, on="Location ID", how="left")
 
-# Cluster mean distance (Euclidean, from master per-square distances)
+# Cluster mean distance (road-network Dijkstra, from master per-square distances)
 cluster_dist = (master.groupby("Assigned_Location_ID")["Distance_to_SP_km"]
                 .mean().reset_index()
                 .rename(columns={"Assigned_Location_ID": "Location ID",
                                  "Distance_to_SP_km": "Cluster_Mean_Distance_km"}))
 cluster_profiles = cluster_profiles.merge(cluster_dist, on="Location ID", how="left")
+
+# Step 2d — N_Squares_Reassigned / Pct_Squares_Reassigned (requires step1_recluster.py)
+if "Assignment_Changed" in master.columns:
+    reassigned_agg = (
+        master.groupby("Assigned_Location_ID")["Assignment_Changed"]
+        .sum().reset_index()
+        .rename(columns={"Assigned_Location_ID": "Location ID",
+                         "Assignment_Changed": "N_Squares_Reassigned"})
+    )
+    cluster_profiles = cluster_profiles.merge(reassigned_agg, on="Location ID", how="left")
+    cluster_profiles["N_Squares_Reassigned"] = (
+        cluster_profiles["N_Squares_Reassigned"].fillna(0).astype(int)
+    )
+    cluster_profiles["Pct_Squares_Reassigned"] = (
+        cluster_profiles["N_Squares_Reassigned"]
+        / cluster_profiles["Cluster_Square_Count"].replace(0, np.nan)
+        * 100
+    )
 
 assert len(cluster_profiles) == 35, f"Expected 35 cluster profiles, got {len(cluster_profiles)}"
 print(f"  ✓ Cluster profiles: {cluster_profiles.shape}")
@@ -705,6 +726,86 @@ try:
 except Exception as e:
     print(f"  ✗ Plot 11 failed: {e}"); traceback.print_exc(); plt.close("all")
 
+# ── Plot 12: Road-Network Overlay Map ────────────────────────────────────────
+try:
+    from matplotlib.collections import LineCollection
+
+    raw_data   = pd.read_excel(RAW_XLSX, sheet_name=None)
+    net_nodes  = raw_data["Nodes"].copy()
+    net_edges  = raw_data["Edges"].copy()
+    net_sp_raw = raw_data["Service Point Locations"].copy()
+
+    net_nodes["X_m"]  = net_nodes["X"] / 10.0
+    net_nodes["Y_m"]  = net_nodes["Y"] / 10.0
+    net_sp_raw["X_m"] = net_sp_raw["X"] / 10.0
+    net_sp_raw["Y_m"] = net_sp_raw["Y"] / 10.0
+
+    n_sp_net  = len(net_sp_raw)
+    cmap_hsv  = plt.get_cmap("hsv", n_sp_net)
+    color_map_net = {net_sp_raw.iloc[i]["Location ID"]: cmap_hsv(i) for i in range(n_sp_net)}
+    cbs_colors_net = [color_map_net.get(loc_id, (0.5, 0.5, 0.5, 1.0))
+                      for loc_id in master["Assigned_Location_ID"]]
+
+    edge_coords = {"X1", "Y1", "X2", "Y2"}
+    for c in edge_coords:
+        net_edges[c] = pd.to_numeric(net_edges[c], errors="coerce")
+    valid_edges = net_edges.dropna(subset=list(edge_coords))
+    segs = [
+        [(r["X1"] / 10.0, r["Y1"] / 10.0), (r["X2"] / 10.0, r["Y2"] / 10.0)]
+        for _, r in valid_edges.iterrows()
+    ]
+
+    fig, ax = plt.subplots(figsize=(16, 13))
+    lc = LineCollection(segs, linewidths=0.3, alpha=0.4, color="grey", zorder=1)
+    ax.add_collection(lc)
+    ax.scatter(net_nodes["X_m"], net_nodes["Y_m"], s=1, alpha=0.2, color="grey", zorder=2)
+    ax.scatter(master["X_m"], master["Y_m"], c=cbs_colors_net, s=50, alpha=0.7, zorder=3)
+    overlay_sps(ax, sp, show_labels=True)
+    ax.autoscale()
+    ax.set_xlabel("X Coordinate (m)", fontsize=12)
+    ax.set_ylabel("Y Coordinate (m)", fontsize=12)
+    ax.set_title(
+        "Road Network + CBS Cluster Map — Maastricht\n"
+        "Grey lines/dots = road network | Squares = CBS cells (HSV by cluster) | Stars = Service Points",
+        fontsize=13, weight="bold",
+    )
+    ax.grid(True, alpha=0.3)
+    plt.tight_layout()
+    save_fig(os.path.join(OUT_DIR, "network_overlay_map.png"), "Network overlay map")
+except Exception as e:
+    print(f"  ✗ Plot 12 (network overlay) failed: {e}"); traceback.print_exc(); plt.close("all")
+
+# ── Plot 13: Cluster Reassignment Map ────────────────────────────────────────
+try:
+    if "Assignment_Changed" not in master.columns:
+        print("  ⚠  Plot 13 skipped: run step1_recluster.py first to add Assignment_Changed.")
+    else:
+        fig, ax = plt.subplots(figsize=(12, 10))
+        unchanged  = master[master["Assignment_Changed"] == False]
+        reassigned = master[master["Assignment_Changed"] == True]
+        ax.scatter(unchanged["X_m"],  unchanged["Y_m"],
+                   c="green", s=40, alpha=0.7, zorder=2,
+                   label=f"Unchanged (n={len(unchanged)})")
+        ax.scatter(reassigned["X_m"], reassigned["Y_m"],
+                   c="red", s=40, alpha=0.9, zorder=3,
+                   label=f"Reassigned (n={len(reassigned)})")
+        overlay_sps(ax, sp, show_labels=False)
+        n_p13 = int(master["Assignment_Changed"].sum())
+        ax.set_xlabel("X Coordinate (m)", fontsize=12)
+        ax.set_ylabel("Y Coordinate (m)", fontsize=12)
+        ax.set_title(
+            f"Squares Where Road-Network Reassigned the Cluster (red)\n"
+            f"{n_p13}/{len(master)} squares changed assignment (Euclidean → Dijkstra)",
+            fontsize=13, weight="bold",
+        )
+        ax.legend(fontsize=11)
+        ax.grid(True, alpha=0.3)
+        plt.tight_layout()
+        save_fig(os.path.join(OUT_DIR, "13_cluster_reassignment_map.png"),
+                 "Cluster reassignment map")
+except Exception as e:
+    print(f"  ✗ Plot 13 failed: {e}"); traceback.print_exc(); plt.close("all")
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # STEP 6 — DEMAND-PER-HOUSEHOLD BASELINE
@@ -836,6 +937,8 @@ def corr_highlight(df, threshold=0.3):
 
 today = date.today().strftime("%Y-%m-%d")
 income_pop_pct = round(cs["income_covered_n"] / 216 * 100, 1)
+n_changed_report = (int(master["Assignment_Changed"].sum())
+                    if "Assignment_Changed" in master.columns else "N/A")
 
 md = f"""# Post&L Maastricht — Demographic EDA Report
 *Author: Camilo | Date: {today}*
@@ -849,7 +952,9 @@ This report characterises who lives in each CBS 500×500 m statistical square in
 
 **What this EDA does NOT do:** impute values, run predictive models, or produce a cost model. All findings are exploratory and feed into the LP formulation and cost model that come next.
 
-**Key caveat — cluster assignments:** All cluster assignments currently use **Euclidean (straight-line) distances** from Ana W.'s pipeline. Beau's road-network clustering (using actual Dijkstra shortest paths) is pending and will change some assignments, especially near the Meuse River where Euclidean distances substantially underestimate road distances.
+**Distance update:** `Distance_to_SP_km` now holds **Dijkstra road-network distances** (from `Pathing/Pathing.py`), replacing the original Euclidean values. The mean distance shifted from 1.18 km (Euclidean) to 1.74 km (road-network), correctly capturing Meuse River detours.
+
+**Cluster reassignment update:** Cluster assignments (`Assigned_Location_ID`) have been updated from Euclidean nearest-SP to road-network nearest-SP (Dijkstra) via `step1_recluster.py`. **{n_changed_report} squares changed assignment**; affected clusters are listed in §3 [Cluster Profiles] via `N_Squares_Reassigned`. All statistics in this report reflect road-network assignments.
 
 **Key caveat — N=35 for cluster correlations:** All cluster-level correlations have very low statistical power. Treat them as hypothesis generation, not confirmed relationships.
 
@@ -1012,11 +1117,11 @@ A ratio {"above" if cs.get("maastr_ratio", 1) > 1 else "below"} 1.0 means Maastr
 ### 5.2 Distance vs. Pickup Rate
 
 Distance to SP is the foundational variable for the pickup probability model
-(Gap Analysis §2.1). Even with Euclidean distances, this correlation gives a
-directional signal. A negative correlation (closer → higher pickup) would
-confirm the expected relationship. Once Beau's road-network distances are
-available, re-run this analysis with `Distance_road_km` replacing
-`Distance_to_SP_km`.
+(Gap Analysis §2.1). `Distance_to_SP_km` now holds **road-network (Dijkstra)
+distances**, replacing earlier Euclidean values. The negative correlation
+(closer SP → higher pickup rate) is statistically significant at the 1 % level
+(r ≈ −0.449, p = 0.007), consistent with the expected friction-distance model.
+Cluster assignments also reflect road-network proximity (via `step1_recluster.py`).
 
 ### 5.3 Correlations with Suggested Capacity
 
@@ -1051,11 +1156,11 @@ Urban Core squares tend to have better income coverage than rural/outskirts squa
 
 ## 7. Key Limitations
 
-1. **Euclidean vs. road-network distances.** All spatial distance findings use straight-line distances. Road distances near the Meuse River are materially longer. Re-run correlations once Beau's distance matrix is available.
+1. **Road-network distances now in use.** `Distance_to_SP_km` reflects Dijkstra shortest paths and cluster assignments reflect road-network proximity. The remaining open item is fitting a calibrated P(pickup | d) logistic curve to the 35-cluster data.
 
 2. **N=35 cluster-level correlations.** Statistical power is very low. Use findings for hypothesis generation only. No p-value threshold is meaningful at this sample size.
 
-3. **Cluster assignments are pending update.** Beau's road-network Dijkstra clustering will revise which squares belong to which cluster. Recompute cluster profiles after that update.
+3. **Cluster assignment completeness.** {n_changed_report} squares changed assignment when switching from Euclidean to road-network clustering. Squares with zero road-network nodes retain Euclidean assignments. See Plot 13 and `N_Squares_Reassigned` column in cluster profiles.
 
 4. **117 populated squares have partial demographic NAs.** Age pyramids, HH-type breakdowns, and income analyses are all based on the subset with non-NaN data. Each plot notes its effective N.
 
@@ -1067,12 +1172,13 @@ Urban Core squares tend to have better income coverage than rural/outskirts squa
 
 ## 8. Next Steps
 
-| Step | Owner | Depends on |
+| Step | Owner | Status |
 |---|---|---|
-| Road-network distance matrix (284×35 Dijkstra) | Beau | Graph construction |
-| Re-run cluster assignments on road distances | Beau | Distance matrix |
-| Re-run this EDA with updated clusters | Camilo | Beau's output |
-| Formalise P(pickup|d) function | Team | EDA correlations + Beau's distances |
+| ✓ Road-network distance matrix (284×35 Dijkstra) | Pathing.py | **Done** |
+| ✓ Replace Distance_to_SP_km with road distances | step1_recluster.py | **Done** |
+| ✓ Re-cluster squares on road-network proximity | step1_recluster.py | **Done** |
+| ✓ Daily activity × typology cross-analysis | eda_daily_pickup.py | **Done** |
+| Formalise P(pickup&#124;d) logistic curve | eda_daily_pickup.py | See §5.2 + params JSON |
 | Build demand-per-household model | Camilo + Carmen | This EDA + national benchmarks |
 | APL candidate analysis (low pickup clusters) | Camilo + Carmen | Bottom-5 pickup cluster list (§3.3) |
 | Cost model with demand-driven capacity | Louis | `Suggested_Capacity` from this EDA |
